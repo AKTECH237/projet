@@ -1,0 +1,1344 @@
+import type * as runtime from "@prisma/client/runtime/client";
+import type * as $Enums from "../enums.js";
+import type * as Prisma from "../internal/prismaNamespace.js";
+/**
+ * Model Historique
+ *
+ */
+export type HistoriqueModel = runtime.Types.Result.DefaultSelection<Prisma.$HistoriquePayload>;
+export type AggregateHistorique = {
+    _count: HistoriqueCountAggregateOutputType | null;
+    _min: HistoriqueMinAggregateOutputType | null;
+    _max: HistoriqueMaxAggregateOutputType | null;
+};
+export type HistoriqueMinAggregateOutputType = {
+    id: string | null;
+    action: $Enums.TypeAction | null;
+    details: string | null;
+    createdAt: Date | null;
+    utilisateurId: string | null;
+    produitId: string | null;
+};
+export type HistoriqueMaxAggregateOutputType = {
+    id: string | null;
+    action: $Enums.TypeAction | null;
+    details: string | null;
+    createdAt: Date | null;
+    utilisateurId: string | null;
+    produitId: string | null;
+};
+export type HistoriqueCountAggregateOutputType = {
+    id: number;
+    action: number;
+    details: number;
+    createdAt: number;
+    utilisateurId: number;
+    produitId: number;
+    _all: number;
+};
+export type HistoriqueMinAggregateInputType = {
+    id?: true;
+    action?: true;
+    details?: true;
+    createdAt?: true;
+    utilisateurId?: true;
+    produitId?: true;
+};
+export type HistoriqueMaxAggregateInputType = {
+    id?: true;
+    action?: true;
+    details?: true;
+    createdAt?: true;
+    utilisateurId?: true;
+    produitId?: true;
+};
+export type HistoriqueCountAggregateInputType = {
+    id?: true;
+    action?: true;
+    details?: true;
+    createdAt?: true;
+    utilisateurId?: true;
+    produitId?: true;
+    _all?: true;
+};
+export type HistoriqueAggregateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+    /**
+     * Filter which Historique to aggregate.
+     */
+    where?: Prisma.HistoriqueWhereInput;
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     *
+     * Determine the order of Historiques to fetch.
+     */
+    orderBy?: Prisma.HistoriqueOrderByWithRelationInput | Prisma.HistoriqueOrderByWithRelationInput[];
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     *
+     * Sets the start position
+     */
+    cursor?: Prisma.HistoriqueWhereUniqueInput;
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Take `±n` Historiques from the position of the cursor.
+     */
+    take?: number;
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Skip the first `n` Historiques.
+     */
+    skip?: number;
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Count returned Historiques
+    **/
+    _count?: true | HistoriqueCountAggregateInputType;
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Select which fields to find the minimum value
+    **/
+    _min?: HistoriqueMinAggregateInputType;
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Select which fields to find the maximum value
+    **/
+    _max?: HistoriqueMaxAggregateInputType;
+};
+export type GetHistoriqueAggregateType<T extends HistoriqueAggregateArgs> = {
+    [P in keyof T & keyof AggregateHistorique]: P extends '_count' | 'count' ? T[P] extends true ? number : Prisma.GetScalarType<T[P], AggregateHistorique[P]> : Prisma.GetScalarType<T[P], AggregateHistorique[P]>;
+};
+export type HistoriqueGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+    where?: Prisma.HistoriqueWhereInput;
+    orderBy?: Prisma.HistoriqueOrderByWithAggregationInput | Prisma.HistoriqueOrderByWithAggregationInput[];
+    by: Prisma.HistoriqueScalarFieldEnum[] | Prisma.HistoriqueScalarFieldEnum;
+    having?: Prisma.HistoriqueScalarWhereWithAggregatesInput;
+    take?: number;
+    skip?: number;
+    _count?: HistoriqueCountAggregateInputType | true;
+    _min?: HistoriqueMinAggregateInputType;
+    _max?: HistoriqueMaxAggregateInputType;
+};
+export type HistoriqueGroupByOutputType = {
+    id: string;
+    action: $Enums.TypeAction;
+    details: string | null;
+    createdAt: Date;
+    utilisateurId: string;
+    produitId: string | null;
+    _count: HistoriqueCountAggregateOutputType | null;
+    _min: HistoriqueMinAggregateOutputType | null;
+    _max: HistoriqueMaxAggregateOutputType | null;
+};
+export type GetHistoriqueGroupByPayload<T extends HistoriqueGroupByArgs> = Prisma.PrismaPromise<Array<Prisma.PickEnumerable<HistoriqueGroupByOutputType, T['by']> & {
+    [P in ((keyof T) & (keyof HistoriqueGroupByOutputType))]: P extends '_count' ? T[P] extends boolean ? number : Prisma.GetScalarType<T[P], HistoriqueGroupByOutputType[P]> : Prisma.GetScalarType<T[P], HistoriqueGroupByOutputType[P]>;
+}>>;
+export type HistoriqueWhereInput = {
+    AND?: Prisma.HistoriqueWhereInput | Prisma.HistoriqueWhereInput[];
+    OR?: Prisma.HistoriqueWhereInput[];
+    NOT?: Prisma.HistoriqueWhereInput | Prisma.HistoriqueWhereInput[];
+    id?: Prisma.StringFilter<"Historique"> | string;
+    action?: Prisma.EnumTypeActionFilter<"Historique"> | $Enums.TypeAction;
+    details?: Prisma.StringNullableFilter<"Historique"> | string | null;
+    createdAt?: Prisma.DateTimeFilter<"Historique"> | Date | string;
+    utilisateurId?: Prisma.StringFilter<"Historique"> | string;
+    produitId?: Prisma.StringNullableFilter<"Historique"> | string | null;
+    utilisateur?: Prisma.XOR<Prisma.UtilisateurScalarRelationFilter, Prisma.UtilisateurWhereInput>;
+    produit?: Prisma.XOR<Prisma.ProduitNullableScalarRelationFilter, Prisma.ProduitWhereInput> | null;
+};
+export type HistoriqueOrderByWithRelationInput = {
+    id?: Prisma.SortOrder;
+    action?: Prisma.SortOrder;
+    details?: Prisma.SortOrderInput | Prisma.SortOrder;
+    createdAt?: Prisma.SortOrder;
+    utilisateurId?: Prisma.SortOrder;
+    produitId?: Prisma.SortOrderInput | Prisma.SortOrder;
+    utilisateur?: Prisma.UtilisateurOrderByWithRelationInput;
+    produit?: Prisma.ProduitOrderByWithRelationInput;
+};
+export type HistoriqueWhereUniqueInput = Prisma.AtLeast<{
+    id?: string;
+    AND?: Prisma.HistoriqueWhereInput | Prisma.HistoriqueWhereInput[];
+    OR?: Prisma.HistoriqueWhereInput[];
+    NOT?: Prisma.HistoriqueWhereInput | Prisma.HistoriqueWhereInput[];
+    action?: Prisma.EnumTypeActionFilter<"Historique"> | $Enums.TypeAction;
+    details?: Prisma.StringNullableFilter<"Historique"> | string | null;
+    createdAt?: Prisma.DateTimeFilter<"Historique"> | Date | string;
+    utilisateurId?: Prisma.StringFilter<"Historique"> | string;
+    produitId?: Prisma.StringNullableFilter<"Historique"> | string | null;
+    utilisateur?: Prisma.XOR<Prisma.UtilisateurScalarRelationFilter, Prisma.UtilisateurWhereInput>;
+    produit?: Prisma.XOR<Prisma.ProduitNullableScalarRelationFilter, Prisma.ProduitWhereInput> | null;
+}, "id">;
+export type HistoriqueOrderByWithAggregationInput = {
+    id?: Prisma.SortOrder;
+    action?: Prisma.SortOrder;
+    details?: Prisma.SortOrderInput | Prisma.SortOrder;
+    createdAt?: Prisma.SortOrder;
+    utilisateurId?: Prisma.SortOrder;
+    produitId?: Prisma.SortOrderInput | Prisma.SortOrder;
+    _count?: Prisma.HistoriqueCountOrderByAggregateInput;
+    _max?: Prisma.HistoriqueMaxOrderByAggregateInput;
+    _min?: Prisma.HistoriqueMinOrderByAggregateInput;
+};
+export type HistoriqueScalarWhereWithAggregatesInput = {
+    AND?: Prisma.HistoriqueScalarWhereWithAggregatesInput | Prisma.HistoriqueScalarWhereWithAggregatesInput[];
+    OR?: Prisma.HistoriqueScalarWhereWithAggregatesInput[];
+    NOT?: Prisma.HistoriqueScalarWhereWithAggregatesInput | Prisma.HistoriqueScalarWhereWithAggregatesInput[];
+    id?: Prisma.StringWithAggregatesFilter<"Historique"> | string;
+    action?: Prisma.EnumTypeActionWithAggregatesFilter<"Historique"> | $Enums.TypeAction;
+    details?: Prisma.StringNullableWithAggregatesFilter<"Historique"> | string | null;
+    createdAt?: Prisma.DateTimeWithAggregatesFilter<"Historique"> | Date | string;
+    utilisateurId?: Prisma.StringWithAggregatesFilter<"Historique"> | string;
+    produitId?: Prisma.StringNullableWithAggregatesFilter<"Historique"> | string | null;
+};
+export type HistoriqueCreateInput = {
+    id?: string;
+    action: $Enums.TypeAction;
+    details?: string | null;
+    createdAt?: Date | string;
+    utilisateur: Prisma.UtilisateurCreateNestedOneWithoutHistoriquesInput;
+    produit?: Prisma.ProduitCreateNestedOneWithoutHistoriquesInput;
+};
+export type HistoriqueUncheckedCreateInput = {
+    id?: string;
+    action: $Enums.TypeAction;
+    details?: string | null;
+    createdAt?: Date | string;
+    utilisateurId: string;
+    produitId?: string | null;
+};
+export type HistoriqueUpdateInput = {
+    id?: Prisma.StringFieldUpdateOperationsInput | string;
+    action?: Prisma.EnumTypeActionFieldUpdateOperationsInput | $Enums.TypeAction;
+    details?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+    createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+    utilisateur?: Prisma.UtilisateurUpdateOneRequiredWithoutHistoriquesNestedInput;
+    produit?: Prisma.ProduitUpdateOneWithoutHistoriquesNestedInput;
+};
+export type HistoriqueUncheckedUpdateInput = {
+    id?: Prisma.StringFieldUpdateOperationsInput | string;
+    action?: Prisma.EnumTypeActionFieldUpdateOperationsInput | $Enums.TypeAction;
+    details?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+    createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+    utilisateurId?: Prisma.StringFieldUpdateOperationsInput | string;
+    produitId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+};
+export type HistoriqueCreateManyInput = {
+    id?: string;
+    action: $Enums.TypeAction;
+    details?: string | null;
+    createdAt?: Date | string;
+    utilisateurId: string;
+    produitId?: string | null;
+};
+export type HistoriqueUpdateManyMutationInput = {
+    id?: Prisma.StringFieldUpdateOperationsInput | string;
+    action?: Prisma.EnumTypeActionFieldUpdateOperationsInput | $Enums.TypeAction;
+    details?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+    createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+};
+export type HistoriqueUncheckedUpdateManyInput = {
+    id?: Prisma.StringFieldUpdateOperationsInput | string;
+    action?: Prisma.EnumTypeActionFieldUpdateOperationsInput | $Enums.TypeAction;
+    details?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+    createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+    utilisateurId?: Prisma.StringFieldUpdateOperationsInput | string;
+    produitId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+};
+export type HistoriqueListRelationFilter = {
+    every?: Prisma.HistoriqueWhereInput;
+    some?: Prisma.HistoriqueWhereInput;
+    none?: Prisma.HistoriqueWhereInput;
+};
+export type HistoriqueOrderByRelationAggregateInput = {
+    _count?: Prisma.SortOrder;
+};
+export type HistoriqueCountOrderByAggregateInput = {
+    id?: Prisma.SortOrder;
+    action?: Prisma.SortOrder;
+    details?: Prisma.SortOrder;
+    createdAt?: Prisma.SortOrder;
+    utilisateurId?: Prisma.SortOrder;
+    produitId?: Prisma.SortOrder;
+};
+export type HistoriqueMaxOrderByAggregateInput = {
+    id?: Prisma.SortOrder;
+    action?: Prisma.SortOrder;
+    details?: Prisma.SortOrder;
+    createdAt?: Prisma.SortOrder;
+    utilisateurId?: Prisma.SortOrder;
+    produitId?: Prisma.SortOrder;
+};
+export type HistoriqueMinOrderByAggregateInput = {
+    id?: Prisma.SortOrder;
+    action?: Prisma.SortOrder;
+    details?: Prisma.SortOrder;
+    createdAt?: Prisma.SortOrder;
+    utilisateurId?: Prisma.SortOrder;
+    produitId?: Prisma.SortOrder;
+};
+export type HistoriqueCreateNestedManyWithoutUtilisateurInput = {
+    create?: Prisma.XOR<Prisma.HistoriqueCreateWithoutUtilisateurInput, Prisma.HistoriqueUncheckedCreateWithoutUtilisateurInput> | Prisma.HistoriqueCreateWithoutUtilisateurInput[] | Prisma.HistoriqueUncheckedCreateWithoutUtilisateurInput[];
+    connectOrCreate?: Prisma.HistoriqueCreateOrConnectWithoutUtilisateurInput | Prisma.HistoriqueCreateOrConnectWithoutUtilisateurInput[];
+    createMany?: Prisma.HistoriqueCreateManyUtilisateurInputEnvelope;
+    connect?: Prisma.HistoriqueWhereUniqueInput | Prisma.HistoriqueWhereUniqueInput[];
+};
+export type HistoriqueUncheckedCreateNestedManyWithoutUtilisateurInput = {
+    create?: Prisma.XOR<Prisma.HistoriqueCreateWithoutUtilisateurInput, Prisma.HistoriqueUncheckedCreateWithoutUtilisateurInput> | Prisma.HistoriqueCreateWithoutUtilisateurInput[] | Prisma.HistoriqueUncheckedCreateWithoutUtilisateurInput[];
+    connectOrCreate?: Prisma.HistoriqueCreateOrConnectWithoutUtilisateurInput | Prisma.HistoriqueCreateOrConnectWithoutUtilisateurInput[];
+    createMany?: Prisma.HistoriqueCreateManyUtilisateurInputEnvelope;
+    connect?: Prisma.HistoriqueWhereUniqueInput | Prisma.HistoriqueWhereUniqueInput[];
+};
+export type HistoriqueUpdateManyWithoutUtilisateurNestedInput = {
+    create?: Prisma.XOR<Prisma.HistoriqueCreateWithoutUtilisateurInput, Prisma.HistoriqueUncheckedCreateWithoutUtilisateurInput> | Prisma.HistoriqueCreateWithoutUtilisateurInput[] | Prisma.HistoriqueUncheckedCreateWithoutUtilisateurInput[];
+    connectOrCreate?: Prisma.HistoriqueCreateOrConnectWithoutUtilisateurInput | Prisma.HistoriqueCreateOrConnectWithoutUtilisateurInput[];
+    upsert?: Prisma.HistoriqueUpsertWithWhereUniqueWithoutUtilisateurInput | Prisma.HistoriqueUpsertWithWhereUniqueWithoutUtilisateurInput[];
+    createMany?: Prisma.HistoriqueCreateManyUtilisateurInputEnvelope;
+    set?: Prisma.HistoriqueWhereUniqueInput | Prisma.HistoriqueWhereUniqueInput[];
+    disconnect?: Prisma.HistoriqueWhereUniqueInput | Prisma.HistoriqueWhereUniqueInput[];
+    delete?: Prisma.HistoriqueWhereUniqueInput | Prisma.HistoriqueWhereUniqueInput[];
+    connect?: Prisma.HistoriqueWhereUniqueInput | Prisma.HistoriqueWhereUniqueInput[];
+    update?: Prisma.HistoriqueUpdateWithWhereUniqueWithoutUtilisateurInput | Prisma.HistoriqueUpdateWithWhereUniqueWithoutUtilisateurInput[];
+    updateMany?: Prisma.HistoriqueUpdateManyWithWhereWithoutUtilisateurInput | Prisma.HistoriqueUpdateManyWithWhereWithoutUtilisateurInput[];
+    deleteMany?: Prisma.HistoriqueScalarWhereInput | Prisma.HistoriqueScalarWhereInput[];
+};
+export type HistoriqueUncheckedUpdateManyWithoutUtilisateurNestedInput = {
+    create?: Prisma.XOR<Prisma.HistoriqueCreateWithoutUtilisateurInput, Prisma.HistoriqueUncheckedCreateWithoutUtilisateurInput> | Prisma.HistoriqueCreateWithoutUtilisateurInput[] | Prisma.HistoriqueUncheckedCreateWithoutUtilisateurInput[];
+    connectOrCreate?: Prisma.HistoriqueCreateOrConnectWithoutUtilisateurInput | Prisma.HistoriqueCreateOrConnectWithoutUtilisateurInput[];
+    upsert?: Prisma.HistoriqueUpsertWithWhereUniqueWithoutUtilisateurInput | Prisma.HistoriqueUpsertWithWhereUniqueWithoutUtilisateurInput[];
+    createMany?: Prisma.HistoriqueCreateManyUtilisateurInputEnvelope;
+    set?: Prisma.HistoriqueWhereUniqueInput | Prisma.HistoriqueWhereUniqueInput[];
+    disconnect?: Prisma.HistoriqueWhereUniqueInput | Prisma.HistoriqueWhereUniqueInput[];
+    delete?: Prisma.HistoriqueWhereUniqueInput | Prisma.HistoriqueWhereUniqueInput[];
+    connect?: Prisma.HistoriqueWhereUniqueInput | Prisma.HistoriqueWhereUniqueInput[];
+    update?: Prisma.HistoriqueUpdateWithWhereUniqueWithoutUtilisateurInput | Prisma.HistoriqueUpdateWithWhereUniqueWithoutUtilisateurInput[];
+    updateMany?: Prisma.HistoriqueUpdateManyWithWhereWithoutUtilisateurInput | Prisma.HistoriqueUpdateManyWithWhereWithoutUtilisateurInput[];
+    deleteMany?: Prisma.HistoriqueScalarWhereInput | Prisma.HistoriqueScalarWhereInput[];
+};
+export type HistoriqueCreateNestedManyWithoutProduitInput = {
+    create?: Prisma.XOR<Prisma.HistoriqueCreateWithoutProduitInput, Prisma.HistoriqueUncheckedCreateWithoutProduitInput> | Prisma.HistoriqueCreateWithoutProduitInput[] | Prisma.HistoriqueUncheckedCreateWithoutProduitInput[];
+    connectOrCreate?: Prisma.HistoriqueCreateOrConnectWithoutProduitInput | Prisma.HistoriqueCreateOrConnectWithoutProduitInput[];
+    createMany?: Prisma.HistoriqueCreateManyProduitInputEnvelope;
+    connect?: Prisma.HistoriqueWhereUniqueInput | Prisma.HistoriqueWhereUniqueInput[];
+};
+export type HistoriqueUncheckedCreateNestedManyWithoutProduitInput = {
+    create?: Prisma.XOR<Prisma.HistoriqueCreateWithoutProduitInput, Prisma.HistoriqueUncheckedCreateWithoutProduitInput> | Prisma.HistoriqueCreateWithoutProduitInput[] | Prisma.HistoriqueUncheckedCreateWithoutProduitInput[];
+    connectOrCreate?: Prisma.HistoriqueCreateOrConnectWithoutProduitInput | Prisma.HistoriqueCreateOrConnectWithoutProduitInput[];
+    createMany?: Prisma.HistoriqueCreateManyProduitInputEnvelope;
+    connect?: Prisma.HistoriqueWhereUniqueInput | Prisma.HistoriqueWhereUniqueInput[];
+};
+export type HistoriqueUpdateManyWithoutProduitNestedInput = {
+    create?: Prisma.XOR<Prisma.HistoriqueCreateWithoutProduitInput, Prisma.HistoriqueUncheckedCreateWithoutProduitInput> | Prisma.HistoriqueCreateWithoutProduitInput[] | Prisma.HistoriqueUncheckedCreateWithoutProduitInput[];
+    connectOrCreate?: Prisma.HistoriqueCreateOrConnectWithoutProduitInput | Prisma.HistoriqueCreateOrConnectWithoutProduitInput[];
+    upsert?: Prisma.HistoriqueUpsertWithWhereUniqueWithoutProduitInput | Prisma.HistoriqueUpsertWithWhereUniqueWithoutProduitInput[];
+    createMany?: Prisma.HistoriqueCreateManyProduitInputEnvelope;
+    set?: Prisma.HistoriqueWhereUniqueInput | Prisma.HistoriqueWhereUniqueInput[];
+    disconnect?: Prisma.HistoriqueWhereUniqueInput | Prisma.HistoriqueWhereUniqueInput[];
+    delete?: Prisma.HistoriqueWhereUniqueInput | Prisma.HistoriqueWhereUniqueInput[];
+    connect?: Prisma.HistoriqueWhereUniqueInput | Prisma.HistoriqueWhereUniqueInput[];
+    update?: Prisma.HistoriqueUpdateWithWhereUniqueWithoutProduitInput | Prisma.HistoriqueUpdateWithWhereUniqueWithoutProduitInput[];
+    updateMany?: Prisma.HistoriqueUpdateManyWithWhereWithoutProduitInput | Prisma.HistoriqueUpdateManyWithWhereWithoutProduitInput[];
+    deleteMany?: Prisma.HistoriqueScalarWhereInput | Prisma.HistoriqueScalarWhereInput[];
+};
+export type HistoriqueUncheckedUpdateManyWithoutProduitNestedInput = {
+    create?: Prisma.XOR<Prisma.HistoriqueCreateWithoutProduitInput, Prisma.HistoriqueUncheckedCreateWithoutProduitInput> | Prisma.HistoriqueCreateWithoutProduitInput[] | Prisma.HistoriqueUncheckedCreateWithoutProduitInput[];
+    connectOrCreate?: Prisma.HistoriqueCreateOrConnectWithoutProduitInput | Prisma.HistoriqueCreateOrConnectWithoutProduitInput[];
+    upsert?: Prisma.HistoriqueUpsertWithWhereUniqueWithoutProduitInput | Prisma.HistoriqueUpsertWithWhereUniqueWithoutProduitInput[];
+    createMany?: Prisma.HistoriqueCreateManyProduitInputEnvelope;
+    set?: Prisma.HistoriqueWhereUniqueInput | Prisma.HistoriqueWhereUniqueInput[];
+    disconnect?: Prisma.HistoriqueWhereUniqueInput | Prisma.HistoriqueWhereUniqueInput[];
+    delete?: Prisma.HistoriqueWhereUniqueInput | Prisma.HistoriqueWhereUniqueInput[];
+    connect?: Prisma.HistoriqueWhereUniqueInput | Prisma.HistoriqueWhereUniqueInput[];
+    update?: Prisma.HistoriqueUpdateWithWhereUniqueWithoutProduitInput | Prisma.HistoriqueUpdateWithWhereUniqueWithoutProduitInput[];
+    updateMany?: Prisma.HistoriqueUpdateManyWithWhereWithoutProduitInput | Prisma.HistoriqueUpdateManyWithWhereWithoutProduitInput[];
+    deleteMany?: Prisma.HistoriqueScalarWhereInput | Prisma.HistoriqueScalarWhereInput[];
+};
+export type EnumTypeActionFieldUpdateOperationsInput = {
+    set?: $Enums.TypeAction;
+};
+export type HistoriqueCreateWithoutUtilisateurInput = {
+    id?: string;
+    action: $Enums.TypeAction;
+    details?: string | null;
+    createdAt?: Date | string;
+    produit?: Prisma.ProduitCreateNestedOneWithoutHistoriquesInput;
+};
+export type HistoriqueUncheckedCreateWithoutUtilisateurInput = {
+    id?: string;
+    action: $Enums.TypeAction;
+    details?: string | null;
+    createdAt?: Date | string;
+    produitId?: string | null;
+};
+export type HistoriqueCreateOrConnectWithoutUtilisateurInput = {
+    where: Prisma.HistoriqueWhereUniqueInput;
+    create: Prisma.XOR<Prisma.HistoriqueCreateWithoutUtilisateurInput, Prisma.HistoriqueUncheckedCreateWithoutUtilisateurInput>;
+};
+export type HistoriqueCreateManyUtilisateurInputEnvelope = {
+    data: Prisma.HistoriqueCreateManyUtilisateurInput | Prisma.HistoriqueCreateManyUtilisateurInput[];
+    skipDuplicates?: boolean;
+};
+export type HistoriqueUpsertWithWhereUniqueWithoutUtilisateurInput = {
+    where: Prisma.HistoriqueWhereUniqueInput;
+    update: Prisma.XOR<Prisma.HistoriqueUpdateWithoutUtilisateurInput, Prisma.HistoriqueUncheckedUpdateWithoutUtilisateurInput>;
+    create: Prisma.XOR<Prisma.HistoriqueCreateWithoutUtilisateurInput, Prisma.HistoriqueUncheckedCreateWithoutUtilisateurInput>;
+};
+export type HistoriqueUpdateWithWhereUniqueWithoutUtilisateurInput = {
+    where: Prisma.HistoriqueWhereUniqueInput;
+    data: Prisma.XOR<Prisma.HistoriqueUpdateWithoutUtilisateurInput, Prisma.HistoriqueUncheckedUpdateWithoutUtilisateurInput>;
+};
+export type HistoriqueUpdateManyWithWhereWithoutUtilisateurInput = {
+    where: Prisma.HistoriqueScalarWhereInput;
+    data: Prisma.XOR<Prisma.HistoriqueUpdateManyMutationInput, Prisma.HistoriqueUncheckedUpdateManyWithoutUtilisateurInput>;
+};
+export type HistoriqueScalarWhereInput = {
+    AND?: Prisma.HistoriqueScalarWhereInput | Prisma.HistoriqueScalarWhereInput[];
+    OR?: Prisma.HistoriqueScalarWhereInput[];
+    NOT?: Prisma.HistoriqueScalarWhereInput | Prisma.HistoriqueScalarWhereInput[];
+    id?: Prisma.StringFilter<"Historique"> | string;
+    action?: Prisma.EnumTypeActionFilter<"Historique"> | $Enums.TypeAction;
+    details?: Prisma.StringNullableFilter<"Historique"> | string | null;
+    createdAt?: Prisma.DateTimeFilter<"Historique"> | Date | string;
+    utilisateurId?: Prisma.StringFilter<"Historique"> | string;
+    produitId?: Prisma.StringNullableFilter<"Historique"> | string | null;
+};
+export type HistoriqueCreateWithoutProduitInput = {
+    id?: string;
+    action: $Enums.TypeAction;
+    details?: string | null;
+    createdAt?: Date | string;
+    utilisateur: Prisma.UtilisateurCreateNestedOneWithoutHistoriquesInput;
+};
+export type HistoriqueUncheckedCreateWithoutProduitInput = {
+    id?: string;
+    action: $Enums.TypeAction;
+    details?: string | null;
+    createdAt?: Date | string;
+    utilisateurId: string;
+};
+export type HistoriqueCreateOrConnectWithoutProduitInput = {
+    where: Prisma.HistoriqueWhereUniqueInput;
+    create: Prisma.XOR<Prisma.HistoriqueCreateWithoutProduitInput, Prisma.HistoriqueUncheckedCreateWithoutProduitInput>;
+};
+export type HistoriqueCreateManyProduitInputEnvelope = {
+    data: Prisma.HistoriqueCreateManyProduitInput | Prisma.HistoriqueCreateManyProduitInput[];
+    skipDuplicates?: boolean;
+};
+export type HistoriqueUpsertWithWhereUniqueWithoutProduitInput = {
+    where: Prisma.HistoriqueWhereUniqueInput;
+    update: Prisma.XOR<Prisma.HistoriqueUpdateWithoutProduitInput, Prisma.HistoriqueUncheckedUpdateWithoutProduitInput>;
+    create: Prisma.XOR<Prisma.HistoriqueCreateWithoutProduitInput, Prisma.HistoriqueUncheckedCreateWithoutProduitInput>;
+};
+export type HistoriqueUpdateWithWhereUniqueWithoutProduitInput = {
+    where: Prisma.HistoriqueWhereUniqueInput;
+    data: Prisma.XOR<Prisma.HistoriqueUpdateWithoutProduitInput, Prisma.HistoriqueUncheckedUpdateWithoutProduitInput>;
+};
+export type HistoriqueUpdateManyWithWhereWithoutProduitInput = {
+    where: Prisma.HistoriqueScalarWhereInput;
+    data: Prisma.XOR<Prisma.HistoriqueUpdateManyMutationInput, Prisma.HistoriqueUncheckedUpdateManyWithoutProduitInput>;
+};
+export type HistoriqueCreateManyUtilisateurInput = {
+    id?: string;
+    action: $Enums.TypeAction;
+    details?: string | null;
+    createdAt?: Date | string;
+    produitId?: string | null;
+};
+export type HistoriqueUpdateWithoutUtilisateurInput = {
+    id?: Prisma.StringFieldUpdateOperationsInput | string;
+    action?: Prisma.EnumTypeActionFieldUpdateOperationsInput | $Enums.TypeAction;
+    details?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+    createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+    produit?: Prisma.ProduitUpdateOneWithoutHistoriquesNestedInput;
+};
+export type HistoriqueUncheckedUpdateWithoutUtilisateurInput = {
+    id?: Prisma.StringFieldUpdateOperationsInput | string;
+    action?: Prisma.EnumTypeActionFieldUpdateOperationsInput | $Enums.TypeAction;
+    details?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+    createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+    produitId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+};
+export type HistoriqueUncheckedUpdateManyWithoutUtilisateurInput = {
+    id?: Prisma.StringFieldUpdateOperationsInput | string;
+    action?: Prisma.EnumTypeActionFieldUpdateOperationsInput | $Enums.TypeAction;
+    details?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+    createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+    produitId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+};
+export type HistoriqueCreateManyProduitInput = {
+    id?: string;
+    action: $Enums.TypeAction;
+    details?: string | null;
+    createdAt?: Date | string;
+    utilisateurId: string;
+};
+export type HistoriqueUpdateWithoutProduitInput = {
+    id?: Prisma.StringFieldUpdateOperationsInput | string;
+    action?: Prisma.EnumTypeActionFieldUpdateOperationsInput | $Enums.TypeAction;
+    details?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+    createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+    utilisateur?: Prisma.UtilisateurUpdateOneRequiredWithoutHistoriquesNestedInput;
+};
+export type HistoriqueUncheckedUpdateWithoutProduitInput = {
+    id?: Prisma.StringFieldUpdateOperationsInput | string;
+    action?: Prisma.EnumTypeActionFieldUpdateOperationsInput | $Enums.TypeAction;
+    details?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+    createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+    utilisateurId?: Prisma.StringFieldUpdateOperationsInput | string;
+};
+export type HistoriqueUncheckedUpdateManyWithoutProduitInput = {
+    id?: Prisma.StringFieldUpdateOperationsInput | string;
+    action?: Prisma.EnumTypeActionFieldUpdateOperationsInput | $Enums.TypeAction;
+    details?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+    createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+    utilisateurId?: Prisma.StringFieldUpdateOperationsInput | string;
+};
+export type HistoriqueSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+    id?: boolean;
+    action?: boolean;
+    details?: boolean;
+    createdAt?: boolean;
+    utilisateurId?: boolean;
+    produitId?: boolean;
+    utilisateur?: boolean | Prisma.UtilisateurDefaultArgs<ExtArgs>;
+    produit?: boolean | Prisma.Historique$produitArgs<ExtArgs>;
+}, ExtArgs["result"]["historique"]>;
+export type HistoriqueSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+    id?: boolean;
+    action?: boolean;
+    details?: boolean;
+    createdAt?: boolean;
+    utilisateurId?: boolean;
+    produitId?: boolean;
+    utilisateur?: boolean | Prisma.UtilisateurDefaultArgs<ExtArgs>;
+    produit?: boolean | Prisma.Historique$produitArgs<ExtArgs>;
+}, ExtArgs["result"]["historique"]>;
+export type HistoriqueSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+    id?: boolean;
+    action?: boolean;
+    details?: boolean;
+    createdAt?: boolean;
+    utilisateurId?: boolean;
+    produitId?: boolean;
+    utilisateur?: boolean | Prisma.UtilisateurDefaultArgs<ExtArgs>;
+    produit?: boolean | Prisma.Historique$produitArgs<ExtArgs>;
+}, ExtArgs["result"]["historique"]>;
+export type HistoriqueSelectScalar = {
+    id?: boolean;
+    action?: boolean;
+    details?: boolean;
+    createdAt?: boolean;
+    utilisateurId?: boolean;
+    produitId?: boolean;
+};
+export type HistoriqueOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "action" | "details" | "createdAt" | "utilisateurId" | "produitId", ExtArgs["result"]["historique"]>;
+export type HistoriqueInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+    utilisateur?: boolean | Prisma.UtilisateurDefaultArgs<ExtArgs>;
+    produit?: boolean | Prisma.Historique$produitArgs<ExtArgs>;
+};
+export type HistoriqueIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+    utilisateur?: boolean | Prisma.UtilisateurDefaultArgs<ExtArgs>;
+    produit?: boolean | Prisma.Historique$produitArgs<ExtArgs>;
+};
+export type HistoriqueIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+    utilisateur?: boolean | Prisma.UtilisateurDefaultArgs<ExtArgs>;
+    produit?: boolean | Prisma.Historique$produitArgs<ExtArgs>;
+};
+export type $HistoriquePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+    name: "Historique";
+    objects: {
+        utilisateur: Prisma.$UtilisateurPayload<ExtArgs>;
+        produit: Prisma.$ProduitPayload<ExtArgs> | null;
+    };
+    scalars: runtime.Types.Extensions.GetPayloadResult<{
+        id: string;
+        action: $Enums.TypeAction;
+        details: string | null;
+        createdAt: Date;
+        utilisateurId: string;
+        produitId: string | null;
+    }, ExtArgs["result"]["historique"]>;
+    composites: {};
+};
+export type HistoriqueGetPayload<S extends boolean | null | undefined | HistoriqueDefaultArgs> = runtime.Types.Result.GetResult<Prisma.$HistoriquePayload, S>;
+export type HistoriqueCountArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = Omit<HistoriqueFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+    select?: HistoriqueCountAggregateInputType | true;
+};
+export interface HistoriqueDelegate<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: {
+        types: Prisma.TypeMap<ExtArgs>['model']['Historique'];
+        meta: {
+            name: 'Historique';
+        };
+    };
+    /**
+     * Find zero or one Historique that matches the filter.
+     * @param {HistoriqueFindUniqueArgs} args - Arguments to find a Historique
+     * @example
+     * // Get one Historique
+     * const historique = await prisma.historique.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends HistoriqueFindUniqueArgs>(args: Prisma.SelectSubset<T, HistoriqueFindUniqueArgs<ExtArgs>>): Prisma.Prisma__HistoriqueClient<runtime.Types.Result.GetResult<Prisma.$HistoriquePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>;
+    /**
+     * Find one Historique that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {HistoriqueFindUniqueOrThrowArgs} args - Arguments to find a Historique
+     * @example
+     * // Get one Historique
+     * const historique = await prisma.historique.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends HistoriqueFindUniqueOrThrowArgs>(args: Prisma.SelectSubset<T, HistoriqueFindUniqueOrThrowArgs<ExtArgs>>): Prisma.Prisma__HistoriqueClient<runtime.Types.Result.GetResult<Prisma.$HistoriquePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>;
+    /**
+     * Find the first Historique that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HistoriqueFindFirstArgs} args - Arguments to find a Historique
+     * @example
+     * // Get one Historique
+     * const historique = await prisma.historique.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends HistoriqueFindFirstArgs>(args?: Prisma.SelectSubset<T, HistoriqueFindFirstArgs<ExtArgs>>): Prisma.Prisma__HistoriqueClient<runtime.Types.Result.GetResult<Prisma.$HistoriquePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>;
+    /**
+     * Find the first Historique that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HistoriqueFindFirstOrThrowArgs} args - Arguments to find a Historique
+     * @example
+     * // Get one Historique
+     * const historique = await prisma.historique.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends HistoriqueFindFirstOrThrowArgs>(args?: Prisma.SelectSubset<T, HistoriqueFindFirstOrThrowArgs<ExtArgs>>): Prisma.Prisma__HistoriqueClient<runtime.Types.Result.GetResult<Prisma.$HistoriquePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>;
+    /**
+     * Find zero or more Historiques that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HistoriqueFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Historiques
+     * const historiques = await prisma.historique.findMany()
+     *
+     * // Get first 10 Historiques
+     * const historiques = await prisma.historique.findMany({ take: 10 })
+     *
+     * // Only select the `id`
+     * const historiqueWithIdOnly = await prisma.historique.findMany({ select: { id: true } })
+     *
+     */
+    findMany<T extends HistoriqueFindManyArgs>(args?: Prisma.SelectSubset<T, HistoriqueFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$HistoriquePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>;
+    /**
+     * Create a Historique.
+     * @param {HistoriqueCreateArgs} args - Arguments to create a Historique.
+     * @example
+     * // Create one Historique
+     * const Historique = await prisma.historique.create({
+     *   data: {
+     *     // ... data to create a Historique
+     *   }
+     * })
+     *
+     */
+    create<T extends HistoriqueCreateArgs>(args: Prisma.SelectSubset<T, HistoriqueCreateArgs<ExtArgs>>): Prisma.Prisma__HistoriqueClient<runtime.Types.Result.GetResult<Prisma.$HistoriquePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>;
+    /**
+     * Create many Historiques.
+     * @param {HistoriqueCreateManyArgs} args - Arguments to create many Historiques.
+     * @example
+     * // Create many Historiques
+     * const historique = await prisma.historique.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *
+     */
+    createMany<T extends HistoriqueCreateManyArgs>(args?: Prisma.SelectSubset<T, HistoriqueCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>;
+    /**
+     * Create many Historiques and returns the data saved in the database.
+     * @param {HistoriqueCreateManyAndReturnArgs} args - Arguments to create many Historiques.
+     * @example
+     * // Create many Historiques
+     * const historique = await prisma.historique.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *
+     * // Create many Historiques and only return the `id`
+     * const historiqueWithIdOnly = await prisma.historique.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     *
+     */
+    createManyAndReturn<T extends HistoriqueCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, HistoriqueCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$HistoriquePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>;
+    /**
+     * Delete a Historique.
+     * @param {HistoriqueDeleteArgs} args - Arguments to delete one Historique.
+     * @example
+     * // Delete one Historique
+     * const Historique = await prisma.historique.delete({
+     *   where: {
+     *     // ... filter to delete one Historique
+     *   }
+     * })
+     *
+     */
+    delete<T extends HistoriqueDeleteArgs>(args: Prisma.SelectSubset<T, HistoriqueDeleteArgs<ExtArgs>>): Prisma.Prisma__HistoriqueClient<runtime.Types.Result.GetResult<Prisma.$HistoriquePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>;
+    /**
+     * Update one Historique.
+     * @param {HistoriqueUpdateArgs} args - Arguments to update one Historique.
+     * @example
+     * // Update one Historique
+     * const historique = await prisma.historique.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     *
+     */
+    update<T extends HistoriqueUpdateArgs>(args: Prisma.SelectSubset<T, HistoriqueUpdateArgs<ExtArgs>>): Prisma.Prisma__HistoriqueClient<runtime.Types.Result.GetResult<Prisma.$HistoriquePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>;
+    /**
+     * Delete zero or more Historiques.
+     * @param {HistoriqueDeleteManyArgs} args - Arguments to filter Historiques to delete.
+     * @example
+     * // Delete a few Historiques
+     * const { count } = await prisma.historique.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     *
+     */
+    deleteMany<T extends HistoriqueDeleteManyArgs>(args?: Prisma.SelectSubset<T, HistoriqueDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>;
+    /**
+     * Update zero or more Historiques.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HistoriqueUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Historiques
+     * const historique = await prisma.historique.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     *
+     */
+    updateMany<T extends HistoriqueUpdateManyArgs>(args: Prisma.SelectSubset<T, HistoriqueUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>;
+    /**
+     * Update zero or more Historiques and returns the data updated in the database.
+     * @param {HistoriqueUpdateManyAndReturnArgs} args - Arguments to update many Historiques.
+     * @example
+     * // Update many Historiques
+     * const historique = await prisma.historique.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *
+     * // Update zero or more Historiques and only return the `id`
+     * const historiqueWithIdOnly = await prisma.historique.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     *
+     */
+    updateManyAndReturn<T extends HistoriqueUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, HistoriqueUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$HistoriquePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>;
+    /**
+     * Create or update one Historique.
+     * @param {HistoriqueUpsertArgs} args - Arguments to update or create a Historique.
+     * @example
+     * // Update or create a Historique
+     * const historique = await prisma.historique.upsert({
+     *   create: {
+     *     // ... data to create a Historique
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Historique we want to update
+     *   }
+     * })
+     */
+    upsert<T extends HistoriqueUpsertArgs>(args: Prisma.SelectSubset<T, HistoriqueUpsertArgs<ExtArgs>>): Prisma.Prisma__HistoriqueClient<runtime.Types.Result.GetResult<Prisma.$HistoriquePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>;
+    /**
+     * Count the number of Historiques.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HistoriqueCountArgs} args - Arguments to filter Historiques to count.
+     * @example
+     * // Count the number of Historiques
+     * const count = await prisma.historique.count({
+     *   where: {
+     *     // ... the filter for the Historiques we want to count
+     *   }
+     * })
+    **/
+    count<T extends HistoriqueCountArgs>(args?: Prisma.Subset<T, HistoriqueCountArgs>): Prisma.PrismaPromise<T extends runtime.Types.Utils.Record<'select', any> ? T['select'] extends true ? number : Prisma.GetScalarType<T['select'], HistoriqueCountAggregateOutputType> : number>;
+    /**
+     * Allows you to perform aggregations operations on a Historique.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HistoriqueAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends HistoriqueAggregateArgs>(args: Prisma.Subset<T, HistoriqueAggregateArgs>): Prisma.PrismaPromise<GetHistoriqueAggregateType<T>>;
+    /**
+     * Group by Historique.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {HistoriqueGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     *
+    **/
+    groupBy<T extends HistoriqueGroupByArgs, HasSelectOrTake extends Prisma.Or<Prisma.Extends<'skip', Prisma.Keys<T>>, Prisma.Extends<'take', Prisma.Keys<T>>>, OrderByArg extends Prisma.True extends HasSelectOrTake ? {
+        orderBy: HistoriqueGroupByArgs['orderBy'];
+    } : {
+        orderBy?: HistoriqueGroupByArgs['orderBy'];
+    }, OrderFields extends Prisma.ExcludeUnderscoreKeys<Prisma.Keys<Prisma.MaybeTupleToUnion<T['orderBy']>>>, ByFields extends Prisma.MaybeTupleToUnion<T['by']>, ByValid extends Prisma.Has<ByFields, OrderFields>, HavingFields extends Prisma.GetHavingFields<T['having']>, HavingValid extends Prisma.Has<ByFields, HavingFields>, ByEmpty extends T['by'] extends never[] ? Prisma.True : Prisma.False, InputErrors extends ByEmpty extends Prisma.True ? `Error: "by" must not be empty.` : HavingValid extends Prisma.False ? {
+        [P in HavingFields]: P extends ByFields ? never : P extends string ? `Error: Field "${P}" used in "having" needs to be provided in "by".` : [
+            Error,
+            'Field ',
+            P,
+            ` in "having" needs to be provided in "by"`
+        ];
+    }[HavingFields] : 'take' extends Prisma.Keys<T> ? 'orderBy' extends Prisma.Keys<T> ? ByValid extends Prisma.True ? {} : {
+        [P in OrderFields]: P extends ByFields ? never : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`;
+    }[OrderFields] : 'Error: If you provide "take", you also need to provide "orderBy"' : 'skip' extends Prisma.Keys<T> ? 'orderBy' extends Prisma.Keys<T> ? ByValid extends Prisma.True ? {} : {
+        [P in OrderFields]: P extends ByFields ? never : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`;
+    }[OrderFields] : 'Error: If you provide "skip", you also need to provide "orderBy"' : ByValid extends Prisma.True ? {} : {
+        [P in OrderFields]: P extends ByFields ? never : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`;
+    }[OrderFields]>(args: Prisma.SubsetIntersection<T, HistoriqueGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetHistoriqueGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>;
+    /**
+     * Fields of the Historique model
+     */
+    readonly fields: HistoriqueFieldRefs;
+}
+/**
+ * The delegate class that acts as a "Promise-like" for Historique.
+ * Why is this prefixed with `Prisma__`?
+ * Because we want to prevent naming conflicts as mentioned in
+ * https://github.com/prisma/prisma-client-js/issues/707
+ */
+export interface Prisma__HistoriqueClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise";
+    utilisateur<T extends Prisma.UtilisateurDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UtilisateurDefaultArgs<ExtArgs>>): Prisma.Prisma__UtilisateurClient<runtime.Types.Result.GetResult<Prisma.$UtilisateurPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>;
+    produit<T extends Prisma.Historique$produitArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Historique$produitArgs<ExtArgs>>): Prisma.Prisma__ProduitClient<runtime.Types.Result.GetResult<Prisma.$ProduitPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>;
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): runtime.Types.Utils.JsPromise<TResult1 | TResult2>;
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): runtime.Types.Utils.JsPromise<T | TResult>;
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): runtime.Types.Utils.JsPromise<T>;
+}
+/**
+ * Fields of the Historique model
+ */
+export interface HistoriqueFieldRefs {
+    readonly id: Prisma.FieldRef<"Historique", 'String'>;
+    readonly action: Prisma.FieldRef<"Historique", 'TypeAction'>;
+    readonly details: Prisma.FieldRef<"Historique", 'String'>;
+    readonly createdAt: Prisma.FieldRef<"Historique", 'DateTime'>;
+    readonly utilisateurId: Prisma.FieldRef<"Historique", 'String'>;
+    readonly produitId: Prisma.FieldRef<"Historique", 'String'>;
+}
+/**
+ * Historique findUnique
+ */
+export type HistoriqueFindUniqueArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Historique
+     */
+    select?: Prisma.HistoriqueSelect<ExtArgs> | null;
+    /**
+     * Omit specific fields from the Historique
+     */
+    omit?: Prisma.HistoriqueOmit<ExtArgs> | null;
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: Prisma.HistoriqueInclude<ExtArgs> | null;
+    /**
+     * Filter, which Historique to fetch.
+     */
+    where: Prisma.HistoriqueWhereUniqueInput;
+};
+/**
+ * Historique findUniqueOrThrow
+ */
+export type HistoriqueFindUniqueOrThrowArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Historique
+     */
+    select?: Prisma.HistoriqueSelect<ExtArgs> | null;
+    /**
+     * Omit specific fields from the Historique
+     */
+    omit?: Prisma.HistoriqueOmit<ExtArgs> | null;
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: Prisma.HistoriqueInclude<ExtArgs> | null;
+    /**
+     * Filter, which Historique to fetch.
+     */
+    where: Prisma.HistoriqueWhereUniqueInput;
+};
+/**
+ * Historique findFirst
+ */
+export type HistoriqueFindFirstArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Historique
+     */
+    select?: Prisma.HistoriqueSelect<ExtArgs> | null;
+    /**
+     * Omit specific fields from the Historique
+     */
+    omit?: Prisma.HistoriqueOmit<ExtArgs> | null;
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: Prisma.HistoriqueInclude<ExtArgs> | null;
+    /**
+     * Filter, which Historique to fetch.
+     */
+    where?: Prisma.HistoriqueWhereInput;
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     *
+     * Determine the order of Historiques to fetch.
+     */
+    orderBy?: Prisma.HistoriqueOrderByWithRelationInput | Prisma.HistoriqueOrderByWithRelationInput[];
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     *
+     * Sets the position for searching for Historiques.
+     */
+    cursor?: Prisma.HistoriqueWhereUniqueInput;
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Take `±n` Historiques from the position of the cursor.
+     */
+    take?: number;
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Skip the first `n` Historiques.
+     */
+    skip?: number;
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     *
+     * Filter by unique combinations of Historiques.
+     */
+    distinct?: Prisma.HistoriqueScalarFieldEnum | Prisma.HistoriqueScalarFieldEnum[];
+};
+/**
+ * Historique findFirstOrThrow
+ */
+export type HistoriqueFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Historique
+     */
+    select?: Prisma.HistoriqueSelect<ExtArgs> | null;
+    /**
+     * Omit specific fields from the Historique
+     */
+    omit?: Prisma.HistoriqueOmit<ExtArgs> | null;
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: Prisma.HistoriqueInclude<ExtArgs> | null;
+    /**
+     * Filter, which Historique to fetch.
+     */
+    where?: Prisma.HistoriqueWhereInput;
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     *
+     * Determine the order of Historiques to fetch.
+     */
+    orderBy?: Prisma.HistoriqueOrderByWithRelationInput | Prisma.HistoriqueOrderByWithRelationInput[];
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     *
+     * Sets the position for searching for Historiques.
+     */
+    cursor?: Prisma.HistoriqueWhereUniqueInput;
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Take `±n` Historiques from the position of the cursor.
+     */
+    take?: number;
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Skip the first `n` Historiques.
+     */
+    skip?: number;
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     *
+     * Filter by unique combinations of Historiques.
+     */
+    distinct?: Prisma.HistoriqueScalarFieldEnum | Prisma.HistoriqueScalarFieldEnum[];
+};
+/**
+ * Historique findMany
+ */
+export type HistoriqueFindManyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Historique
+     */
+    select?: Prisma.HistoriqueSelect<ExtArgs> | null;
+    /**
+     * Omit specific fields from the Historique
+     */
+    omit?: Prisma.HistoriqueOmit<ExtArgs> | null;
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: Prisma.HistoriqueInclude<ExtArgs> | null;
+    /**
+     * Filter, which Historiques to fetch.
+     */
+    where?: Prisma.HistoriqueWhereInput;
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     *
+     * Determine the order of Historiques to fetch.
+     */
+    orderBy?: Prisma.HistoriqueOrderByWithRelationInput | Prisma.HistoriqueOrderByWithRelationInput[];
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     *
+     * Sets the position for listing Historiques.
+     */
+    cursor?: Prisma.HistoriqueWhereUniqueInput;
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Take `±n` Historiques from the position of the cursor.
+     */
+    take?: number;
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Skip the first `n` Historiques.
+     */
+    skip?: number;
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     *
+     * Filter by unique combinations of Historiques.
+     */
+    distinct?: Prisma.HistoriqueScalarFieldEnum | Prisma.HistoriqueScalarFieldEnum[];
+};
+/**
+ * Historique create
+ */
+export type HistoriqueCreateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Historique
+     */
+    select?: Prisma.HistoriqueSelect<ExtArgs> | null;
+    /**
+     * Omit specific fields from the Historique
+     */
+    omit?: Prisma.HistoriqueOmit<ExtArgs> | null;
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: Prisma.HistoriqueInclude<ExtArgs> | null;
+    /**
+     * The data needed to create a Historique.
+     */
+    data: Prisma.XOR<Prisma.HistoriqueCreateInput, Prisma.HistoriqueUncheckedCreateInput>;
+};
+/**
+ * Historique createMany
+ */
+export type HistoriqueCreateManyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Historiques.
+     */
+    data: Prisma.HistoriqueCreateManyInput | Prisma.HistoriqueCreateManyInput[];
+    skipDuplicates?: boolean;
+};
+/**
+ * Historique createManyAndReturn
+ */
+export type HistoriqueCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Historique
+     */
+    select?: Prisma.HistoriqueSelectCreateManyAndReturn<ExtArgs> | null;
+    /**
+     * Omit specific fields from the Historique
+     */
+    omit?: Prisma.HistoriqueOmit<ExtArgs> | null;
+    /**
+     * The data used to create many Historiques.
+     */
+    data: Prisma.HistoriqueCreateManyInput | Prisma.HistoriqueCreateManyInput[];
+    skipDuplicates?: boolean;
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: Prisma.HistoriqueIncludeCreateManyAndReturn<ExtArgs> | null;
+};
+/**
+ * Historique update
+ */
+export type HistoriqueUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Historique
+     */
+    select?: Prisma.HistoriqueSelect<ExtArgs> | null;
+    /**
+     * Omit specific fields from the Historique
+     */
+    omit?: Prisma.HistoriqueOmit<ExtArgs> | null;
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: Prisma.HistoriqueInclude<ExtArgs> | null;
+    /**
+     * The data needed to update a Historique.
+     */
+    data: Prisma.XOR<Prisma.HistoriqueUpdateInput, Prisma.HistoriqueUncheckedUpdateInput>;
+    /**
+     * Choose, which Historique to update.
+     */
+    where: Prisma.HistoriqueWhereUniqueInput;
+};
+/**
+ * Historique updateMany
+ */
+export type HistoriqueUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Historiques.
+     */
+    data: Prisma.XOR<Prisma.HistoriqueUpdateManyMutationInput, Prisma.HistoriqueUncheckedUpdateManyInput>;
+    /**
+     * Filter which Historiques to update
+     */
+    where?: Prisma.HistoriqueWhereInput;
+    /**
+     * Limit how many Historiques to update.
+     */
+    limit?: number;
+};
+/**
+ * Historique updateManyAndReturn
+ */
+export type HistoriqueUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Historique
+     */
+    select?: Prisma.HistoriqueSelectUpdateManyAndReturn<ExtArgs> | null;
+    /**
+     * Omit specific fields from the Historique
+     */
+    omit?: Prisma.HistoriqueOmit<ExtArgs> | null;
+    /**
+     * The data used to update Historiques.
+     */
+    data: Prisma.XOR<Prisma.HistoriqueUpdateManyMutationInput, Prisma.HistoriqueUncheckedUpdateManyInput>;
+    /**
+     * Filter which Historiques to update
+     */
+    where?: Prisma.HistoriqueWhereInput;
+    /**
+     * Limit how many Historiques to update.
+     */
+    limit?: number;
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: Prisma.HistoriqueIncludeUpdateManyAndReturn<ExtArgs> | null;
+};
+/**
+ * Historique upsert
+ */
+export type HistoriqueUpsertArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Historique
+     */
+    select?: Prisma.HistoriqueSelect<ExtArgs> | null;
+    /**
+     * Omit specific fields from the Historique
+     */
+    omit?: Prisma.HistoriqueOmit<ExtArgs> | null;
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: Prisma.HistoriqueInclude<ExtArgs> | null;
+    /**
+     * The filter to search for the Historique to update in case it exists.
+     */
+    where: Prisma.HistoriqueWhereUniqueInput;
+    /**
+     * In case the Historique found by the `where` argument doesn't exist, create a new Historique with this data.
+     */
+    create: Prisma.XOR<Prisma.HistoriqueCreateInput, Prisma.HistoriqueUncheckedCreateInput>;
+    /**
+     * In case the Historique was found with the provided `where` argument, update it with this data.
+     */
+    update: Prisma.XOR<Prisma.HistoriqueUpdateInput, Prisma.HistoriqueUncheckedUpdateInput>;
+};
+/**
+ * Historique delete
+ */
+export type HistoriqueDeleteArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Historique
+     */
+    select?: Prisma.HistoriqueSelect<ExtArgs> | null;
+    /**
+     * Omit specific fields from the Historique
+     */
+    omit?: Prisma.HistoriqueOmit<ExtArgs> | null;
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: Prisma.HistoriqueInclude<ExtArgs> | null;
+    /**
+     * Filter which Historique to delete.
+     */
+    where: Prisma.HistoriqueWhereUniqueInput;
+};
+/**
+ * Historique deleteMany
+ */
+export type HistoriqueDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+    /**
+     * Filter which Historiques to delete
+     */
+    where?: Prisma.HistoriqueWhereInput;
+    /**
+     * Limit how many Historiques to delete.
+     */
+    limit?: number;
+};
+/**
+ * Historique.produit
+ */
+export type Historique$produitArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Produit
+     */
+    select?: Prisma.ProduitSelect<ExtArgs> | null;
+    /**
+     * Omit specific fields from the Produit
+     */
+    omit?: Prisma.ProduitOmit<ExtArgs> | null;
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: Prisma.ProduitInclude<ExtArgs> | null;
+    where?: Prisma.ProduitWhereInput;
+};
+/**
+ * Historique without action
+ */
+export type HistoriqueDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Historique
+     */
+    select?: Prisma.HistoriqueSelect<ExtArgs> | null;
+    /**
+     * Omit specific fields from the Historique
+     */
+    omit?: Prisma.HistoriqueOmit<ExtArgs> | null;
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: Prisma.HistoriqueInclude<ExtArgs> | null;
+};
+//# sourceMappingURL=Historique.d.ts.map
